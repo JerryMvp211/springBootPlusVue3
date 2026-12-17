@@ -28,20 +28,20 @@
         </div>
         <div class="details-item">
           <div class="label">日志类型</div>
-          <div class="content">{{ system_status.logType[form.logType]?.label }}</div>
+          <div class="content">{{ system_status.logType[String(form.logType)]?.label }}</div>
         </div>
         <div class="details-item">
           <div class="label">响应信息</div>
           <div class="content">
-            <custom-tag :type="system_status.responseSuccess[form.responseSuccess]?.type">
-              {{ system_status.responseSuccess[form.responseSuccess]?.label }}
+            <custom-tag :type="system_status.responseSuccess[String(form.responseSuccess)]?.type ?? ''">
+              {{ system_status.responseSuccess[String(form.responseSuccess)]?.label }}
             </custom-tag>
             {{ form.responseCode }} {{ form.responseMessage }}
           </div>
         </div>
         <div class="details-item">
           <div class="label">用户环境</div>
-          <div class="content">{{ system_status.isMobile[form.isMobile]?.label }} {{ form.platformName }} {{
+          <div class="content">{{ system_status.isMobile[String(form.isMobile)]?.label }} {{ form.platformName }} {{
               form.browserName
             }}
           </div>
@@ -79,9 +79,10 @@
 <script setup lang="ts">
 import {getSysLog} from "@/api/log";
 import {system_status} from "@/utils/status";
+import type { SysLogDetail, SysLogListItem } from '@/api/types/logTypes'
 
 // 表单
-let form: any = ref({});
+const form = ref<Partial<SysLogDetail>>({});
 
 // 获取详情
 const getDetails = (id: number | string) => {
@@ -96,7 +97,7 @@ const dialogData = reactive({
   id: null,
 })
 // 打开弹框
-const openDialog = async (row: any) => {
+const openDialog = async (row: Pick<SysLogListItem, 'id'>) => {
   dialogData.isShow = true;
   if (row?.id) {
     getDetails(row.id);

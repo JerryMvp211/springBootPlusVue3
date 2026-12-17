@@ -31,7 +31,7 @@ export function addSysUser(data: any) {
 }
 
 // 用户详情
-export function getSysUser(id: string) {
+export function getSysUser(id: string | number) {
     return http.post<any>(Api.getSysUser + id)
 }
 

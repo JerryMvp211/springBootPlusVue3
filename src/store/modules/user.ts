@@ -6,14 +6,14 @@ import { ElMessage } from "element-plus";
 import { removeToken, setToken } from "@/utils/auth";
 import { computeDate, formatGreet } from "@/utils";
 import { router } from "@/router";
+import type { childrenType } from "@/layout/types";
 
 interface userType {
   userinfo: LoginUserInfoResult,
-  menuList: Array<RouteConfigsTable>
+  menuList: childrenType[]
 }
 
-export const useUserStore = defineStore({
-  id: 'user',
+export const useUserStore = defineStore('user', {
   state: (): userType => ({
     userinfo: {
       deptId: null,
@@ -32,14 +32,9 @@ export const useUserStore = defineStore({
     menuList: []
   }),
   persist: {
-    enabled: true,
-    strategies: [
-      {
-        storage: localStorage,
-        key: "userinfo",
-        paths: ['userinfo']
-      },
-    ]
+    key: "userinfo",
+    storage: localStorage,
+    pick: ['userinfo']
   },
   actions: {
     /**
@@ -88,7 +83,7 @@ export const useUserStore = defineStore({
     /**
      * @description:设置菜单路由
      * */
-    setMenu(data: Array<RouteConfigsTable>) {
+    setMenu(data: childrenType[]) {
       this.menuList = data;
     },
   }

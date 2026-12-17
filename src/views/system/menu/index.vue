@@ -116,9 +116,16 @@ import {deleteSysMenu, getAllSysMenuTreeList} from "@/api/menu";
 import SvgIcon from '@/components/SvgIcon/index.vue'
 import TableForm from './table-form.vue'
 
+interface MenuQueryForm {
+  name?: string
+  code?: string
+  routeUrl?: string
+  type?: number
+  status?: number
+}
 
 /** 查询*/
-let queryForm = ref({})
+const queryForm = ref<MenuQueryForm>({})
 // 查询
 const onSearch = () => {
   getTableList();

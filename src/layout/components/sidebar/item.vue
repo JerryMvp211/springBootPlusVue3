@@ -21,7 +21,7 @@
           </template>
           <component v-else :is="child.meta?.icon" :inline-tamplate="true"/>
         </div>
-        <span v-if="child.meta.isLink" @click.prevent.stop="openLink(child.meta.linkUrl)" class="menu-txt w100">{{
+        <span v-if="child.meta.isLink" @click.prevent.stop="openLink(child.meta.linkUrl ?? '')" class="menu-txt w100">{{
             child.meta.title
           }}</span>
         <span v-else class="menu-txt">{{ child.meta.title }}</span>
@@ -37,7 +37,7 @@
         </template>
         <component v-else :is="props.menu.meta?.icon" :inline-tamplate="true"/>
       </div>
-      <span v-if="props.menu.meta.isLink" @click.prevent.stop="openLink(props.menu.meta.linkUrl)"
+      <span v-if="props.menu.meta.isLink" @click.prevent.stop="openLink(props.menu.meta.linkUrl ?? '')"
             class="menu-txt w100">{{ props.menu.meta.title }}</span>
       <span v-else class="menu-txt">{{ props.menu.meta.title }}</span>
     </el-menu-item>
@@ -49,11 +49,7 @@ import {childrenType} from "@/layout/types";
 import SidebarItem from './item.vue'
 import {openLink} from "@/utils";
 
-const props = defineProps({
-  menu: {
-    type: Object as PropType<childrenType>
-  },
-});
+const props = defineProps<{ menu: childrenType }>();
 
 </script>
 

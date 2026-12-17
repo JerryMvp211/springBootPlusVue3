@@ -34,8 +34,9 @@
 </template>
 
 <script lang="ts" setup>
+import { ref } from 'vue'
 
-const activeName = 'first'
+const activeName = ref('first')
 const newsList = []
 </script>
 

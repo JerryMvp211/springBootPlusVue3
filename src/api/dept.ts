@@ -1,4 +1,5 @@
 import {http} from '@/utils/http'
+import type { DeptQueryParams, DeptTreeItem } from '@/api/types/deptTypes'
 
 enum Api {
     getAllSysDeptTreeList = '/sysDept/getAllSysDeptTreeList',
@@ -11,12 +12,12 @@ enum Api {
 
 /** 部门*/
 // 获取所有的部门树形列表
-export function getAllSysDeptTreeList(data:any) {
-    return http.post<any>(Api.getAllSysDeptTreeList, data)
+export function getAllSysDeptTreeList(data: DeptQueryParams) {
+    return http.post<DeptTreeItem[]>(Api.getAllSysDeptTreeList, data)
 }
 // 获取启用的部门树形列表
-export function getSysDeptTreeList(data:any) {
-    return http.post<any>(Api.getSysDeptTreeList, data)
+export function getSysDeptTreeList(data: DeptQueryParams) {
+    return http.post<DeptTreeItem[]>(Api.getSysDeptTreeList, data)
 }
 // 添加部门
 export function addSysDept(data:any) {

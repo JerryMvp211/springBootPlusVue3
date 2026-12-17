@@ -91,9 +91,10 @@ import {ElMessage, ElMessageBox} from "element-plus";
 import {deleteSysRole, getSysRoleList} from "@/api/role";
 import TableForm from './table-form.vue'
 import Auth from './auth.vue'
+import type { GetSysRoleListParamsType, SysRoleListItem } from '@/api/types/roleTypes'
 
 /** 查询*/
-let queryForm = ref({})
+const queryForm = ref<GetSysRoleListParamsType>({})
 // 查询
 const onSearch = () => {
   pageData.pageIndex = 1;
@@ -121,7 +122,7 @@ const changePage = (page: number) => {
 
 /** 表格*/
 // 表格数据
-const tableData = reactive({
+const tableData = reactive<{ data: SysRoleListItem[] }>({
   data: [],
 })
 // 获取表格列表

@@ -45,6 +45,7 @@ import {
   getSysDeptTreeList,
   updateSysDept
 } from "@/api/dept";
+import type { DeptTreeItem } from '@/api/types/deptTypes'
 import {ElMessage, FormInstance, FormRules} from "element-plus";
 
 const emits = defineEmits<{
@@ -67,7 +68,7 @@ const rules = reactive<FormRules>({
   ],
 })
 // 部门信息
-const deptList = ref([])
+const deptList = ref<DeptTreeItem[]>([])
 // 获取部门数据
 const getDeptList = () => {
   return new Promise((resolve) => {

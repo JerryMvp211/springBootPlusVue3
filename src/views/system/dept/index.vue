@@ -72,10 +72,11 @@
 <script lang="ts" setup>
 import {deleteSysDept, getAllSysDeptTreeList} from "@/api/dept";
 import {ElMessage, ElMessageBox} from 'element-plus'
+import type { DeptQueryParams, DeptTreeItem } from '@/api/types/deptTypes'
 import TableForm from './table-form.vue'
 
 /** 查询*/
-let queryForm = ref({})
+const queryForm = ref<DeptQueryParams>({})
 // 查询
 const onSearch = () => {
   getTableList();
@@ -88,7 +89,7 @@ const onReset = () => {
 
 /** 表格*/
 // 表格数据
-const tableData = reactive({
+const tableData = reactive<{ data: DeptTreeItem[] }>({
   data: [],
 })
 // 获取表格列表

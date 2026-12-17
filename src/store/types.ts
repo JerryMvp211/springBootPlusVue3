@@ -8,7 +8,9 @@ export enum layoutModeEnum {
 export type configType = {
     isCollapse: boolean
     themeColor: string
+    sidebarBgColor: string
     isGrey: boolean
+    isDark: boolean
     isWeakness: boolean
     locale: string
     layoutMode: layoutModeEnum

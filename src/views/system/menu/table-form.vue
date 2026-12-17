@@ -134,7 +134,7 @@
 
 <script lang="ts" setup>
 import {addSysMenu, getAllSysMenuTreeList, getSysMenu, updateSysMenu} from "@/api/menu";
-import {ElMessage, FormInstance} from "element-plus";
+import {ElMessage, type FormInstance, type FormRules} from "element-plus";
 
 const formRef = ref<FormInstance>()
 
@@ -157,8 +157,29 @@ const typeOptions = [
     id: 3,
   },
 ]
+type MenuType = 1 | 2 | 3
+
+interface MenuFormState {
+  id?: number | string
+  type: MenuType
+  isCache: boolean
+  isShow: boolean
+  isHome?: boolean
+  status: boolean
+  parentId?: number | string
+  name?: string
+  sort?: number
+  code?: string
+  routeUrl?: string
+  routeName?: string
+  routeRedirect?: string
+  componentPath?: string
+  icon?: string
+  linkUrl?: string
+}
+
 // 表单
-let form: any = ref({
+const form = ref<MenuFormState>({
   type: 1,
   isCache: false,
   isShow: true,
@@ -166,7 +187,7 @@ let form: any = ref({
   status: true
 })
 // 效验规则
-const rules = {
+const rules: Record<MenuType, FormRules> = {
   1: {
     name: [
       {required: true, message: '请输入菜单名称'},

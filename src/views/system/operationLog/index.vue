@@ -85,7 +85,7 @@
       </el-table-column>
       <el-table-column prop="responseSuccess" label="响应状态" align="center">
         <template #default="{row}">
-          <custom-tag :type="system_status.responseSuccess[row.responseSuccess].type">
+          <custom-tag :type="system_status.responseSuccess[row.responseSuccess].type ?? ''">
             {{ system_status.responseSuccess[row.responseSuccess].label }}
           </custom-tag>
         </template>
@@ -119,10 +119,17 @@
 import {getSysLogList,} from "@/api/log";
 import {system_status} from "@/utils/status";
 import Details from './details.vue'
+import type { GetSysLogListParamsType, SysLogListItem } from '@/api/types/logTypes'
+import type { OrderByParams } from '@/api/types'
 
+interface TableSortChangeEvent {
+  column: unknown
+  prop: string | undefined
+  order: 'ascending' | 'descending' | null
+}
 
 /** 查询*/
-let queryForm = ref({})
+const queryForm = ref<GetSysLogListParamsType>({})
 // 查询
 const onSearch = () => {
   pageData.pageIndex = 1;
@@ -150,7 +157,7 @@ const changePage = (page: number) => {
 
 /** 表格*/
 // 表格数据
-const tableData = reactive({
+const tableData = reactive<{ data: SysLogListItem[] }>({
   data: [],
 })
 // 获取表格列表
@@ -161,9 +168,9 @@ const getTableList = () => {
   })
 }
 /** 排序*/
-const orderBy = ref({})
+const orderBy = ref<OrderByParams>({})
 // 排序
-const sortChange = ({column, prop, order}) => {
+const sortChange = ({prop, order}: TableSortChangeEvent) => {
   if (order) {
     if (prop === "diffTimeDesc") {
       orderBy.value.column = "diff_time";

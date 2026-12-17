@@ -3,8 +3,7 @@ import {store} from "@/store";
 import {configStoreType,configType} from "@/store/types";
 
 
-export const useConfigStore = defineStore({
-    id: 'config',
+export const useConfigStore = defineStore('config', {
     state: (): configStoreType => ({
         configure: {
             isCollapse: false,
@@ -28,14 +27,13 @@ export const useConfigStore = defineStore({
             this.storageConfigureChange('isCollapse',!this.configure.isCollapse);
         },
         /** 修改全局配置*/
-        storageConfigureChange<T>(key: keyof configType, val: T): void {
-            // @ts-ignore
+        storageConfigureChange<K extends keyof configType>(key: K, val: configType[K]): void {
             this.configure[key] = val;
             localStorage.setItem('configure', JSON.stringify(this.configure))
         },
         /** 获取本地全局配置*/
         setConfigure(){
-            this.configure=JSON.parse(localStorage.getItem('configure') as string);;
+            this.configure=JSON.parse(localStorage.getItem('configure') as string) as configType;
         },
     }
 });

@@ -32,9 +32,14 @@
 import {ElMessage, FormRules} from "element-plus";
 import md5 from "js-md5";
 import {resetSysUserPassword} from "@/api/user";
+import type { SysUserListItem } from '@/api/types/userTypes'
 
 const pswFormRef = ref()
-let pswData = reactive({
+const pswData = reactive<{
+  isShow: boolean
+  row: Partial<SysUserListItem>
+  password: string
+}>({
   isShow: false,
   row: {},
   password: ''
@@ -47,7 +52,7 @@ const pswRules = reactive<FormRules>({
   ],
 })
 // 打开授权弹框
-const openPswDialog = (row: any) => {
+const openPswDialog = (row: Pick<SysUserListItem, 'id' | 'username' | 'nickname'>) => {
   if (row?.id) {
     pswData.row = row;
     pswData.isShow = true;
@@ -62,7 +67,7 @@ const closePswDialog = () => {
 // 提交
 const resetPsw = async () => {
   if (!pswFormRef.value) return;
-  await pswFormRef.value.validate((valid) => {
+  await pswFormRef.value.validate((valid: boolean) => {
     if (valid) {
       let params = {
         userId: pswData.row.id,

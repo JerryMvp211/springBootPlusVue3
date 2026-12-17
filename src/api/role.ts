@@ -1,4 +1,5 @@
 import {http} from '@/utils/http'
+import type { GetSysRoleListParamsType, GetSysRoleListResult, SysRoleOption } from '@/api/types/roleTypes'
 
 enum Api {
     updateSysRole = '/sysRole/updateSysRole',
@@ -13,12 +14,12 @@ enum Api {
 
 /** 角色*/
 // 角色分页列表
-export function getSysRoleList(data:any) {
-    return http.post<any>(Api.getSysRoleList, data)
+export function getSysRoleList(data: GetSysRoleListParamsType) {
+    return http.post<GetSysRoleListResult>(Api.getSysRoleList, data)
 }
 // 系统所有角色列表
 export function getSysRoleAllList(data:any) {
-    return http.post<any>(Api.getSysRoleAllList, data)
+    return http.post<SysRoleOption[]>(Api.getSysRoleAllList, data)
 }
 // 获取角色权限
 export function getMenuIdsByRoleId(id:any) {

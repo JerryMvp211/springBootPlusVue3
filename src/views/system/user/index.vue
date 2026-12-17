@@ -127,9 +127,19 @@ import TableForm from './table-form.vue'
 import ResetPassword from './reset-password.vue'
 import {getSysDeptTreeList} from "@/api/dept";
 import {getSysRoleAllList} from "@/api/role";
+import type { GetSysUserListParamsType, SysUserListItem } from '@/api/types/userTypes'
+import type { DeptTreeItem } from '@/api/types/deptTypes'
+import type { SysRoleOption } from '@/api/types/roleTypes'
+import type { OrderByParams } from '@/api/types'
+
+interface TableSortChangeEvent {
+  column: unknown
+  prop: string | undefined
+  order: 'ascending' | 'descending' | null
+}
 
 /** 查询*/
-let queryForm = ref({})
+const queryForm = ref<GetSysUserListParamsType>({})
 // 查询
 const onSearch = () => {
   pageData.pageIndex = 1;
@@ -156,11 +166,11 @@ const changePage = (page: number) => {
 }
 
 /** 排序*/
-const orderBy = ref({})
+const orderBy = ref<OrderByParams>({})
 
 /** 表格*/
 // 表格数据
-const tableData = reactive({
+const tableData = reactive<{ data: SysUserListItem[] }>({
   data: [],
 })
 // 获取表格列表
@@ -189,7 +199,7 @@ const delTable = (row: any) => {
   })
 }
 // 排序
-const sortChange = ({column, prop, order}) => {
+const sortChange = ({prop, order}: TableSortChangeEvent) => {
   if (order) {
     orderBy.value.column = "create_time";
     orderBy.value.asc = order === "ascending";
@@ -202,7 +212,7 @@ const sortChange = ({column, prop, order}) => {
 }
 
 /** 部门信息*/
-const deptList = ref([])
+const deptList = ref<DeptTreeItem[]>([])
 // 获取部门数据
 const getDeptList = () => {
   return new Promise((resolve) => {
@@ -214,7 +224,7 @@ const getDeptList = () => {
 }
 
 /** 角色信息*/
-const roleList = ref([])
+const roleList = ref<SysRoleOption[]>([])
 // 获取角色数据
 const getRoleList = () => {
   return new Promise((resolve) => {

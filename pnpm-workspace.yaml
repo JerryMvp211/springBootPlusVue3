@@ -1,0 +1,13 @@
+allowBuilds:
+  '@parcel/watcher': true
+nodeLinker: hoisted
+storeDir: node_modules/.pnpm-store
+minimumReleaseAgeExclude:
+  - '@volar/language-core@2.4.34'
+  - '@volar/language-service@2.4.34'
+  - '@volar/source-map@2.4.34'
+  - '@volar/typescript@2.4.34'
+  - '@vue/language-core@3.4.3'
+  - pinia@4.1.1
+  - vue-router@5.7.2
+  - vue-tsc@3.4.3

@@ -11,7 +11,7 @@ import {getCascadeParent} from "@/utils";
 
 type optionType = {
   name: string
-  id: string
+  id: string | number
   children?: Array<optionType>
 }
 type configType = {
